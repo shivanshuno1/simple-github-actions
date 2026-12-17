@@ -1,0 +1,36 @@
+name: Sequential-workflow
+on: push
+
+jobs:
+  hello-jobs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Hello"
+        run: echo "Hello from the sequential workflow"
+   
+  validate-html:
+    runs-on: ubuntu-latest
+    needs: [hello-jobs]
+    steps:
+      - name: validate-html
+        uses: actions/checkout@v4
+      - name: validate-html2
+        run: test -f index.html && echo "HTML file exists"
+   
+  validate-script:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: validate-script
+        uses: actions/checkout@v4
+      - name: validate-script2
+        run: test -f script.js && echo "Script file exists"
+
+  validate-code:
+    runs-on: ubuntu-latest
+    needs: [validate-html, validate-script]
+    steps:
+      - name: validate-code
+        uses: actions/checkout@v4
+      - name: validate-code2
+        run: node --check script.js && echo "Code is valid"
