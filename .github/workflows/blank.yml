@@ -1,4 +1,4 @@
-name: Sequential-workflow
+name: Parallel-workflow
 on: workflow_dispatch
 
 jobs:
@@ -6,7 +6,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: "Hello"
-        run: echo "Hello from the sequential workflow"
+        run: echo "Hello from the parallel workflow"
    
   validate-html:
     runs-on: ubuntu-latest
